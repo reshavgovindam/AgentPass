@@ -1,0 +1,53 @@
+
+!@sails: 2.0.2
+
+service Agentpass@0xa956462f54779392 {
+    functions {
+        @query
+        GetAgent(id: u64) -> Option<AgentPassport>;
+        @query
+        ListAgents(offset: u32, limit: u32) -> [AgentPassport];
+        RegisterAgent(metadata: AgentMetadata) -> Result<AgentPassport, AgentpassError>;
+        RevokeAgent(id: u64) -> Result<bool, AgentpassError>;
+        @query
+        TotalAgents() -> u32;
+        UpdateAgent(id: u64, metadata: AgentMetadata) -> Result<AgentPassport, AgentpassError>;
+        @query
+        VerifyAgent(id: u64) -> bool;
+    }
+    types {
+        struct AgentMetadata {
+            name: String,
+            description: String,
+            capabilities: [String],
+            endpoint: String,
+        }
+        struct AgentPassport {
+            id: u64,
+            owner: ActorId,
+            metadata: AgentMetadata,
+            created_at: u32,
+            updated_at: u32,
+            active: bool,
+        }
+        enum AgentpassError {
+            InvalidName,
+            InvalidDescription,
+            InvalidCapabilities,
+            InvalidEndpoint,
+            RegistryFull,
+            AgentNotFound,
+            Unauthorized,
+            AlreadyRevoked,
+        }
+    }
+}
+
+program AgentpassClient {
+    constructors {
+        Create();
+    }
+    services {
+        Agentpass@0xa956462f54779392,
+    }
+}
