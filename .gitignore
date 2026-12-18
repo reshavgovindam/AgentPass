@@ -1,0 +1,22 @@
+# Rust build artifacts
+target/
+
+# Frontend dependencies
+node_modules/
+.next/
+out/
+dist/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
